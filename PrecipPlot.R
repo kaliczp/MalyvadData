@@ -42,7 +42,7 @@ for(PrecipObject in PrecipObjects$StationData) {
     )
     text(Top20$time, Top20$value, labels = Top20$value, adj = 1)
     ## Kis ábra éves összegek
-    par(new = TRUE, mar = c(3.1, 4.1,0,0))
+    par(new = TRUE, mar = c(3.1, 4.1,0,0), cex = 0.75)
     if(any(names(actual.xts) == "t")) {
         par(fig = c(0.51, 0.93, 0.32, 0.53))
         PrecipYearly <- apply.yearly(actual.xts$r, sum)
@@ -54,6 +54,6 @@ for(PrecipObject in PrecipObjects$StationData) {
     barplot(zoo(coredata(PrecipYearly), Years) , col = "lightblue",
             ylim = c(0, 1000),
             ylab = "[mm/év]", xlab = "")
-    par(fig = c(0, 1, 0, 1), mar = c(3.1,4.1,4.1,4.1))
+    par(fig = c(0, 1, 0, 1), mar = c(3.1,4.1,4.1,4.1), cex = 1)
 }
 dev.off()

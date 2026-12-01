@@ -26,7 +26,7 @@ for(PrecipObject in PrecipObjects$StationData) {
         axis(2, at = c(0,20,40,60))
         mtext("Csapadék [mm/nap]", side = 2, line = 3, at = 30, las = 0)
     } else {
-        plot.zoo(actual.xts, type = "h", main = actualStation,
+        plot.zoo(actual.xts, type = "h", main = actualStation, col = "#67a9cf",
                  xlab = "", ylab = "Csapadék [mm/nap]",
                  ylim = c(120,0)
                  )

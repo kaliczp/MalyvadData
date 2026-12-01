@@ -20,10 +20,11 @@ for(PrecipObject in PrecipObjects$StationData) {
         mtext("Hőmérséklet [°C]", side = 4, line = 3, at = 10, las = 0)
         par(new = TRUE)
         plot.zoo(actual.xts[, "rau"], type = "h", main = actualStation, col = "#67a9cf",
-                 xlab = "", ylab = "Csapadék [mm/nap]", yaxt = "n",
+                 xlab = "", ylab = "", yaxt = "n",
                  ylim = c(140,0)
                  )
         axis(2, at = c(0,20,40,60))
+        mtext("Csapadék [mm/nap]", side = 2, line = 3, at = 30, las = 0)
     } else {
         plot.zoo(actual.xts, type = "h", main = actualStation,
                  xlab = "", ylab = "Csapadék [mm/nap]",

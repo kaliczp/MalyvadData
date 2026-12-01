@@ -42,10 +42,12 @@ for(PrecipObject in PrecipObjects$StationData) {
     )
     text(Top20$time, Top20$value, labels = Top20$value, adj = 1)
     ## Kis ábra éves összegek
-    par(fig = c(0.51, 0.93, 0.32, 0.53), new = TRUE, mar = c(3.1, 4.1,0,0))
+    par(new = TRUE, mar = c(3.1, 4.1,0,0))
     if(any(names(actual.xts) == "t")) {
+        par(fig = c(0.51, 0.93, 0.32, 0.53))
         PrecipYearly <- apply.yearly(actual.xts$r, sum)
     } else {
+        par(fig = c(0.51, 0.93, 0.1, 0.31))
         PrecipYearly <- apply.yearly(actual.xts, sum)
     }
     Years <- as.numeric(format(index(PrecipYearly), "%Y"))

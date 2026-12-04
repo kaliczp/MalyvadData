@@ -22,13 +22,13 @@ names(urls) <- c("HistCsap", "HistTemp", "Akt")
 
 ## If not downloaded
 if(!any(dir(patt="zip") == zipfilenames["HistCsap"])) {
-    download.file(urls["HistCsap"], zipfilename, mode = "wb")
+    download.file(urls["HistCsap"], zipfilenames["HistCsap"], mode = "wb")
 }
 if(!any(dir(patt="zip") == zipfilenames["HistTemp"])) {
-    download.file(urls["HistTemp"], zipfilename, mode = "wb")
+    download.file(urls["HistTemp"], zipfilenames["HistTemp"], mode = "wb")
 }
 if(!any(dir(patt="zip") == zipfilenames["Akt"])) {
-    download.file(urls["Akt"], zipfilename, mode = "wb")
+    download.file(urls["Akt"], zipfilenames["Akt"], mode = "wb")
 }
 
 for(nrzipfilename in 1:length(zipfilenames)) {

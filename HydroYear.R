@@ -1,10 +1,28 @@
 ### Összeg hidrológiai évre beállítható időig
 HydYearUntilNow <- function(x, untilday = format(Sys.Date(), "%m-%d")) {
-    MonthDay <- format(index(x), "%m-%d")
-    if(any(untilday == "10-31", is.null(untilday))) {
-        x_noRest = x
+### Indulás rendezése november 1-re
+    FirstDate <- index(x[1])
+    FirstYear <- format(FirstDate, "%Y")
+    FirstYearNov1 <- as.Date(paste0(FirstYear, "-11-01"))
+    if(FirstDate == FirstYearNov1) {# Éppen nov. 1
+        x_startNov1 = x
     } else {
-        x_noRest <- x[MonthDay <= untilday | MonthDay >= "11-01"]
+        if(FirstDate < FirstYearNov1) {# Nov. 1-nél korábbi kezdet 
+            FromFirstYearNov1char <- paste0(format(FirstYearNov1), "/")
+            x_startNov1 = x[FromFirstYearNov1char]
+        } else {# Nov. 1-nél későbbi kezdet, a következő nov. 1.
+            FromNextYearNov1char <- paste0(as.numeric(FirstYear) + 1,
+                                           "-11-01/")
+            x_startNov1 = x[FromNextYearNov1char]
+        }
+    }
+    ## A hó-nap index előállítása
+    MonthDay <- format(index(x), "%m-%d")
+### Vége beállítása
+    if(any(untilday == "10-31", is.null(untilday))) {
+        x_noRest = x_startNov1
+    } else {
+        x_noRest <- x_startNov1[MonthDay <= untilday | MonthDay >= "11-01"]
     }
 ### A hidrológiai évek lehatárolása
     ## Az untilday-ig csonkolt idősor indexe, év kinyerése

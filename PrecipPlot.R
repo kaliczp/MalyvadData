@@ -33,7 +33,10 @@ for(PrecipObject in PrecipObjects$StationData) {
     }
     IndexTimeStart <- index(actual.xts)[1]
     IndexTimeEnd <- tail(index(actual.xts),1)
-    axis(1, at = as.POSIXct(paste0(Years, "-01-01")),labels = "")
+    StartYear <- as.numeric(format(IndexTimeStart, "%Y"))
+    EndYear <- as.numeric(format(IndexTimeEnd, "%Y"))
+    Years <- StartYear:EndYear
+    axis.Date(1, at = as.Date(paste0(Years, "-01-01")), labels = FALSE)
     DateInterval <- paste(c(IndexTimeStart, IndexTimeEnd), collapse = " - ")
     mtext(DateInterval, line = 1, at = as.Date("2026-09-01"), adj = 1)
     ## Napi húsz max
@@ -53,7 +56,6 @@ for(PrecipObject in PrecipObjects$StationData) {
         par(fig = c(0.51, 0.93, 0.1, 0.31))
         PrecipYearly <- apply.yearly(actual.xts, sum)
     }
-    Years <- as.numeric(format(index(PrecipYearly), "%Y"))
     barplot(zoo(coredata(PrecipYearly), Years) , col = "lightblue",
             ylim = c(0, 1000),
             ylab = "[mm/év]", xlab = "")

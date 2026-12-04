@@ -20,7 +20,7 @@ for(PrecipObject in PrecipObjects$StationData) {
         mtext("Hőmérséklet [°C]", side = 4, line = 3, at = 10, las = 0)
         par(new = TRUE)
         plot.zoo(actual.xts[, "rau"], type = "h", main = actualStation, col = "#67a9cf",
-                 xlab = "", ylab = "", yaxt = "n",
+                 xlab = "", ylab = "", xaxt = "n", yaxt = "n",
                  ylim = c(140,0)
                  )
         axis(2, at = c(0,20,40,60))
@@ -28,7 +28,8 @@ for(PrecipObject in PrecipObjects$StationData) {
     } else {
         plot.zoo(actual.xts, type = "h", main = actualStation, col = "#67a9cf",
                  xlab = "", ylab = "Csapadék [mm/nap]",
-                 ylim = c(120,0)
+                 ylim = c(120,0),
+                 xaxt = "n"
                  )
     }
     IndexTimeStart <- index(actual.xts)[1]
@@ -37,6 +38,7 @@ for(PrecipObject in PrecipObjects$StationData) {
     EndYear <- as.numeric(format(IndexTimeEnd, "%Y"))
     Years <- StartYear:EndYear
     axis.Date(1, at = as.Date(paste0(Years, "-01-01")), labels = FALSE)
+    axis.Date(1, at = as.Date(paste0(Years, "-07-02")), format = "%Y", tck = 0)
     DateInterval <- paste(c(IndexTimeStart, IndexTimeEnd), collapse = " - ")
     mtext(DateInterval, line = 1, at = as.Date("2026-09-01"), adj = 1)
     ## Napi húsz max

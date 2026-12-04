@@ -52,7 +52,20 @@ SzegedFull.xts <- rbind(SzegedHist.xts, SzegedAkt.xts)
 
 ## Hidrológiai évre
 annual_hydro <- HydYearUntilNow(SzegedFull.xts$rau, "10-31")
-barplot(zoo(annual_hydro$rau, annual_hydro[,"HY"]), main = "Szeged", col = "lightblue", xaxs = "i")
+## Cimkék előállítása
+FiveYearLabel <- paste0(annual_hydro$HY-1,"–",substring(annual_hydro$HY,3))
+IsFiveYear <- (annual_hydro$HY-1) %% 5 == 0
+IsFiveYear[1] <- TRUE
+FiveYearsOnly <- ifelse(IsFiveYear, FiveYearLabel, "")
+## Barplot
+bp <- barplot(annual_hydro$rau,
+              main = "Szeged",
+              col = "lightblue", xaxs = "i", yaxs = "i", ylab = "Csapadék [mm]",
+              axisnames = FALSE)
+## Barplot oszlopok nevei
+axis(1, at = bp[!FiveYearsOnly == ""], labels = FiveYearsOnly[!FiveYearsOnly == ""],
+     las = 2,
+     mgp = c(3, 0, 0), lwd = 0)
 
 ## Éves összegek
 yearlyPrec <- apply.yearly(SzegedFull.xts$rau, sum)

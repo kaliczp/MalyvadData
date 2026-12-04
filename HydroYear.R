@@ -19,7 +19,7 @@ HydYearUntilNow <- function(x, untilday = format(Sys.Date(), "%m-%d")) {
     ## A hó-nap index előállítása
     MonthDay <- format(index(x), "%m-%d")
 ### Vége beállítása
-    if(any(untilday == "10-31", is.null(untilday))) {
+    if(any(untilday == "10-31", is.null(untilday))) {# NULL vagy október 31 a teljeset veszi.
         x_noRest = x_startNov1
     } else {
         x_noRest <- x_startNov1[MonthDay <= untilday | MonthDay >= "11-01"]

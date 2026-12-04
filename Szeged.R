@@ -8,13 +8,13 @@ zipfilenames <- c(HistCsap = paste0("r_h_", MStation, "_18702025.csv.zip"),
 
 ## Common URLs
 HistURL <- "https://odp.met.hu/climate/homogenized_data/station_data_series/"
-HistURLMid <- c(Prec = "from_1870/precipitation_sum/", Temp <- "from_1870/precipitation_sum/")
+HistURLMid <- c(Prec = "from_1870/precipitation_sum/", Temp = "from_1870/mean_temperature/")
 AktURL <- "https://odp.met.hu/climate/observations_hungary/daily/recent/"
 
 urls <- paste0(paste0(HistURL, HistURLMid["Prec"],
                       zipfilenames["HistCsap"]))
-urls <- c(urls, paste0(paste0(HistURL, HistURLMid["Prec"],
-                              zipfilenames["HistCsap"])))
+urls <- c(urls, paste0(paste0(HistURL, HistURLMid["Temp"],
+                              zipfilenames["HistTemp"])))
 urls <- c(urls, paste0("https://odp.met.hu/climate/observations_hungary/daily/recent/HABP_1D_",
                        MStationNum,
                        "_akt.zip"))

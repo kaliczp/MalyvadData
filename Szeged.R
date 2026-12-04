@@ -46,6 +46,14 @@ adat <- read.table(file.path(tempdir(), csvfile), sep = ";", head = TRUE)
     assign(finalobjectname, xts(OnlyData, as.Date(as.character(adat$Time), format = "%Y%m%d")))
 }
 
+SzegedHist.xts <- cbind(SzegedHistCsap.xts, SzegedHistTemp.xts)
+names(SzegedHist.xts) <- c("rau", "t")
+SzegedFull.xts <- rbind(SzegedHist.xts, SzegedAkt.xts)
+
 ## Hidrológiai évre
 annual_hydro <- HydYearUntilNow(SzegedFull.xts$rau, "10-31")
 barplot(zoo(annual_hydro$rau, annual_hydro[,"HY"]), main = "Szeged", col = "lightblue", xaxs = "i")
+
+## Éves összegek
+yearlyPrec <- apply.yearly(SzegedFull.xts$rau, sum)
+barplot(zoo(yearlyPrec$rau, as.numeric(format(index(yearlyPrec), "%Y"))), main = "Szeged", col = "lightblue", xaxs = "i")

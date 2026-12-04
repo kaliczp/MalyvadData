@@ -46,5 +46,6 @@ adat <- read.table(file.path(tempdir(), csvfile), sep = ";", head = TRUE)
     assign(finalobjectname, xts(OnlyData, as.Date(as.character(adat$Time), format = "%Y%m%d")))
 }
 
-annual_hydro <- HydYearUntilNow(P.xts, "10-31")
-barplot(zoo(annual_hydro$V1, annual_hydro[,"HY"]), main = "Sopron", col = "lightblue", xaxs = "i")
+## Hidrológiai évre
+annual_hydro <- HydYearUntilNow(SzegedFull.xts$rau, "10-31")
+barplot(zoo(annual_hydro$rau, annual_hydro[,"HY"]), main = "Szeged", col = "lightblue", xaxs = "i")

@@ -74,7 +74,10 @@ yearlyPrec <- apply.yearly(SzegedFull.xts$rau, sum)
 YearsForPrec <- as.numeric(format(index(yearlyPrec), "%Y"))
 IsFiveYear <- YearsForPrec %% 5 == 0
 FiveYearsForPrec <- ifelse(IsFiveYear, YearsForPrec, "")
-bp <- barplot(yearlyPrec$rau, main = "Szeged", col = "lightblue", xaxs = "i")
+bp <- barplot(yearlyPrec$rau, main = "Szeged", col = "lightblue", xaxs = "i",
+              ylab = "Csapadék [mm]",
+              axisnames = FALSE
+              )
 axis(1, at = bp[!FiveYearsForPrec == ""], labels = YearsForPrec[!FiveYearsForPrec == ""],
      las = 2,
      mgp = c(3, 0, 0), lwd = 0)

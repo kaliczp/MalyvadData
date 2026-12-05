@@ -71,4 +71,10 @@ axis(4, at=annual_hydro[annual_hydro$HY==2026,"rau"], tck = 0, las = 2, mgp = c(
 
 ## Éves összegek
 yearlyPrec <- apply.yearly(SzegedFull.xts$rau, sum)
-barplot(zoo(yearlyPrec$rau, as.numeric(format(index(yearlyPrec), "%Y"))), main = "Szeged", col = "lightblue", xaxs = "i")
+YearsForPrec <- as.numeric(format(index(yearlyPrec), "%Y"))
+IsFiveYear <- YearsForPrec %% 5 == 0
+FiveYearsForPrec <- ifelse(IsFiveYear, YearsForPrec, "")
+bp <- barplot(yearlyPrec$rau, main = "Szeged", col = "lightblue", xaxs = "i")
+axis(1, at = bp[!FiveYearsForPrec == ""], labels = YearsForPrec[!FiveYearsForPrec == ""],
+     las = 2,
+     mgp = c(3, 0, 0), lwd = 0)

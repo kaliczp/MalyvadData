@@ -42,7 +42,11 @@ for(PrecipObject in PrecipObjects$StationData) {
     DateInterval <- paste(c(IndexTimeStart, IndexTimeEnd), collapse = " - ")
     mtext(DateInterval, line = 1, at = as.Date("2026-09-01"), adj = 1)
     ## Napi húsz max
+    if(any(names(actual.xts) == "t")) {
+        MaxHelye <- order(as.numeric(actual.xts$rau), decreasing = TRUE, na.last = NA)[1:20]
+    } else {
     MaxHelye <- order(as.numeric(actual.xts), decreasing = TRUE, na.last = NA)[1:20]
+    }
     ## Az húsz max kiválogatása
     Top20 <- data.frame(
         time = index(actual.xts)[MaxHelye],

@@ -52,7 +52,7 @@ for(PrecipObject in PrecipObjects$StationData) {
         time = index(actual.xts)[MaxHelye],
         value = as.numeric(actual.xts)[MaxHelye]
     )
-    text(Top20$time, Top20$value, labels = Top20$value, adj = 1)
+    text(Top20$time, Top20$value, labels = Top20$value, adj = 0, cex = 0.8)
     ## Kis ábra éves összegek
     par(new = TRUE, mar = c(3.1, 4.1,0,0), cex = 0.75)
     if(any(names(actual.xts) == "t")) {

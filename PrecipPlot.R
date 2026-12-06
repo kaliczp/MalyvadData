@@ -68,3 +68,25 @@ for(PrecipObject in PrecipObjects$StationData) {
     par(fig = c(0, 1, 0, 1), mar = c(3.1,4.1,4.1,4.1), cex = 1)
 }
 dev.off()
+
+## Sarkad-Malomfok szövegbe
+png(width=16, height = 10, units = "cm", res = 300, pointsize = 10)
+par(xaxs = "i", yaxs = "i", las = 1, lend = 1, mar = c(3.1,4.1,4.1,4.1))
+PrecipObject <- "P66613.xts"
+actual.xts <- get(PrecipObject)
+actualStation <- PrecipObjects[PrecipObjects$StationData == PrecipObject,
+                               "StationName"]
+plot.zoo(actual.xts[, "t"], main = "", col = "#ef8a62",
+         xlab = "", ylab = "", yaxt = "n", xaxt = "n",
+         ylim = c(-15,125)
+         )
+axis(4, at = c(-10,0,10,20,30))
+mtext("Hőmérséklet [°C]", side = 4, line = 3, at = 10, las = 0)
+par(new = TRUE)
+plot.zoo(actual.xts[, "rau"], type = "h", main = actualStation, col = "#67a9cf",
+         xlab = "", ylab = "", xaxt = "n", yaxt = "n",
+         ylim = c(140,0)
+         )
+axis(2, at = c(0,20,40,60))
+mtext("Csapadék [mm/nap]", side = 2, line = 3, at = 30, las = 0)
+dev.off()

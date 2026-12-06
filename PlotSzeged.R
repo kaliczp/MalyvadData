@@ -13,13 +13,16 @@ dev.off()
 
 
 ## HydroYear
+png("SzegedHidro.png", width=16, height = 7.5, units = "cm", res = 300, pointsize = 9)
+par(xaxs = "i", yaxs = "i", las = 1, lend = 1, mar = c(3.8,4.1,0.6,1.8))
 bp <- barplot(annual_hydro$rau,
-              main = "Szeged",
+              main = "",
               col = "lightblue", xaxs = "i", yaxs = "i", ylab = "Csapadék [mm]",
               axisnames = FALSE)
 ## Barplot oszlopok nevei
 axis(1, at = bp[!FiveYearsOnly == ""], labels = FiveYearsOnly[!FiveYearsOnly == ""],
      las = 2,
-     mgp = c(3, 0, 0), lwd = 0)
-axis(2, at=annual_hydro[annual_hydro$HY==2026,"rau"], tck = 1, las = 2, mgp = c(3,0.2,0))
-axis(4, at=annual_hydro[annual_hydro$HY==2026,"rau"], tck = 0, las = 2, mgp = c(3,0.1,0))
+     mgp = c(3, 0.6, -0.14), cex.axis = 0.9)
+axis(2, at=annual_hydro[annual_hydro$HY==2026,"rau"], tck = 1, las = 2, mgp = c(3,0.2,0), cex.axis = 0.8)
+axis(4, at=annual_hydro[annual_hydro$HY==2026,"rau"], tck = 0, las = 2, mgp = c(3,0.1,0), cex.axis = 0.8)
+dev.off()

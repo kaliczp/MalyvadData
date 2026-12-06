@@ -3,10 +3,10 @@ PrecipObjects <- data.frame(
     StationData = c("P66522.xts", "P66523.xts", "P66613.xts", "P67113.xts", "P67203.xts", "P67207.xts"
                     ),
     StationName = c("Békéscsaba repülőtér", "Békéscsaba VI. kerület", "Sarkad Malomfok", "Elek", "Gyulavári", "Gyula Máriafalva")
-)
 
-pdf(width = 14)
-par(xaxs = "i", yaxs = "i", las = 1, lend = 1, mar = c(3.1,4.1,4.1,4.1))
+)
+pdf(paper = "a4r", width = 0, height = 0)
+par(xaxs = "i", yaxs = "i", las = 1, lend = 1, mar = c(3.1,4.1,4.1,4.1), oma = c(0,0,1.5,0))
 for(PrecipObject in PrecipObjects$StationData) {
     actual.xts <- get(PrecipObject)
     actualStation <- PrecipObjects[PrecipObjects$StationData == PrecipObject,
@@ -56,10 +56,10 @@ for(PrecipObject in PrecipObjects$StationData) {
     ## Kis ábra éves összegek
     par(new = TRUE, mar = c(3.1, 4.1,0,0), cex = 0.75)
     if(any(names(actual.xts) == "t")) {
-        par(fig = c(0.51, 0.93, 0.32, 0.53))
+        par(fig = c(0.505, 0.92, 0.325, 0.535))
         PrecipYearly <- apply.yearly(actual.xts$r, sum)
     } else {
-        par(fig = c(0.51, 0.93, 0.1, 0.31))
+        par(fig = c(0.505, 0.92, 0.1, 0.31))
         PrecipYearly <- apply.yearly(actual.xts, sum)
     }
     barplot(zoo(coredata(PrecipYearly), Years) , col = "lightblue",

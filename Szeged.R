@@ -1,3 +1,6 @@
+library(xts)
+source("HydroYear.R")
+
 MStation <- "Szeged"
 MStationNum <- 58116
 

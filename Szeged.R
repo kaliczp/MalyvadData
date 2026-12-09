@@ -96,4 +96,5 @@ lines(SzegedIndex, SzegedTrend, col = 2, lwd = 4)
 
 ## Zooként a dátummal
 plot.zoo(SzegedFull.xts$t, main = "", xaxs = "i", xlab = "", ylab = "Hőmérséklet [°C]")
+axis(2,at = 10.9, tck=1, lab = FALSE, col= "blue")
 lines(zoo(SzegedTrend, index(SzegedFull.xts)), col = 2, lwd = 4)

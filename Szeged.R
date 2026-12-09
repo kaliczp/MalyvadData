@@ -93,5 +93,5 @@ SzegedIndex <- as.numeric(index(SzegedFull.xts))
 fit <- loess(coredata(SzegedFull.xts$t) ~ SzegedIndex, span = 0.3)
 SzegedTrend <- predict(fit)
 
-plot(SzegedIndex, coredata(SzegedFull.xts$t), type = "l")
-lines(SzegedIndex, SzegedTrend, col = 2, lwd = 2)
+plot(SzegedIndex, coredata(SzegedFull.xts$t), type = "l", xaxs = "i")
+lines(SzegedIndex, SzegedTrend, col = 2, lwd = 4)

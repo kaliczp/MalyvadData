@@ -87,11 +87,13 @@ axis(1, at = bp[!FiveYearsForPrec == ""], labels = YearsForPrec[!FiveYearsForPre
 
 
 ### Hőmérséklet
-plot.zoo(SzegedFull.xts$t, main = "", xaxs = "i", xlab = "", ylab = "Hőmérséklet [°C]")
-
 SzegedIndex <- as.numeric(index(SzegedFull.xts))
 fit <- loess(coredata(SzegedFull.xts$t) ~ SzegedIndex, span = 0.3)
 SzegedTrend <- predict(fit)
 
 plot(SzegedIndex, coredata(SzegedFull.xts$t), type = "l", xaxs = "i")
 lines(SzegedIndex, SzegedTrend, col = 2, lwd = 4)
+
+## Zooként a dátummal
+plot.zoo(SzegedFull.xts$t, main = "", xaxs = "i", xlab = "", ylab = "Hőmérséklet [°C]")
+lines(zoo(SzegedTrend, index(SzegedFull.xts)), col = 2, lwd = 4)

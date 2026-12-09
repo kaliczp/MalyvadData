@@ -84,3 +84,14 @@ bp <- barplot(yearlyPrec$rau, main = "Szeged", col = "lightblue", xaxs = "i",
 axis(1, at = bp[!FiveYearsForPrec == ""], labels = YearsForPrec[!FiveYearsForPrec == ""],
      las = 2,
      mgp = c(3, 0, 0), lwd = 0)
+
+
+### Hőmérséklet
+plot.zoo(SzegedFull.xts$t, main = "", xaxs = "i", xlab = "", ylab = "Hőmérséklet [°C]")
+
+SzegedIndex <- as.numeric(index(SzegedFull.xts))
+fit <- loess(coredata(SzegedFull.xts$t) ~ SzegedIndex, span = 0.3)
+SzegedTrend <- predict(fit)
+
+plot(SzegedIndex, coredata(SzegedFull.xts$t), type = "l")
+lines(SzegedIndex, SzegedTrend, col = 2, lwd = 2)
